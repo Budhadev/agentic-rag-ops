@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -6,6 +8,10 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-2.5-flash"
     embed_model: str = "BAAI/bge-small-en-v1.5"
     rerank_model: str = "BAAI/bge-reranker-base"
+
+    # Checkpointer backend: "sqlite" | "postgres" | "memory"
+    checkpointer_backend: Literal["sqlite", "postgres", "memory"] = "sqlite"
+    checkpoint_db_uri: str = "checkpoints.sqlite"
 
     # Retrieval & Semantic Cache thresholds
     cache_similarity_threshold: float = 0.90
